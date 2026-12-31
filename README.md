@@ -33,6 +33,25 @@ dotfiles/
 └── install.sh           # Entry point
 ```
 
+## Chezmoi migration (preview)
+
+The existing Dotbot installer remains the default. The `home/` directory contains an initial chezmoi source tree for macOS and WSL2. It does not change Dotbot, which continues to link the original files at the repository root.
+
+Install chezmoi v2.75.1 from its release assets and verify the archive against the release checksums file before using it. The `.chezmoiroot` file points chezmoi to `home/`, and `home/.chezmoiversion` declares the minimum chezmoi version.
+
+Preview the changes without applying them:
+
+```bash
+chezmoi init --source "$PWD"
+chezmoi managed --source "$PWD"
+chezmoi diff --source "$PWD"
+chezmoi apply --dry-run --verbose --source "$PWD"
+```
+
+Do not apply this preview on an existing machine until the migration has been verified. Applying chezmoi replaces Dotbot symlinks with regular files.
+
+chezmoi must never manage credentials or conversation history. Add only reviewed individual files with `chezmoi add ~/.zshrc`; never add a directory or the whole home directory. Credential directories are excluded entirely. Until Dotbot is retired, keep any necessary configuration changes in sync between the original Dotbot files and `home/`.
+
 ## 🚀 Installation
 
 ### Prerequisites

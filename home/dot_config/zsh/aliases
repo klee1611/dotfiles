@@ -1,0 +1,8 @@
+alias vi='nvim'
+alias vim='nvim'
+
+# Get local IP
+alias myip="curl https://ipecho.net/plain; echo"
+
+# Start a simple HTTP server
+alias server="python3 -m http.server 8080"
