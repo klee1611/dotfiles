@@ -1,0 +1,81 @@
+# Never manage credentials, tokens, or conversation history.
+# Target paths use the original names.
+
+.claude.json
+**/.credentials.json
+**/auth.json
+**/history.jsonl
+
+.ssh/id_rsa*
+.ssh/id_ed25519*
+.ssh/id_ecdsa*
+!.ssh/id_rsa*.pub
+!.ssh/id_ed25519*.pub
+!.ssh/id_ecdsa*.pub
+
+.netrc
+_netrc
+.zsh_history*
+.bash_history*
+.config/gh/hosts.yml
+.aws
+.aws/**
+**/application_default_credentials.json
+
+.claude/projects
+.claude/projects/**
+.claude/file-history
+.claude/file-history/**
+.claude/paste-cache
+.claude/paste-cache/**
+.claude/debug
+.claude/debug/**
+.claude/log
+.claude/log/**
+.claude/shell-snapshots
+.claude/shell-snapshots/**
+.codex/sessions
+.codex/sessions/**
+.codex/log
+.codex/log/**
+.codex/shell_snapshots
+.codex/shell_snapshots/**
+
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.sqlite
+**/*.sqlite-*
+**/gha-creds-*.json
+
+# Git and npm credentials (original target names)
+**/.git-credentials
+**/.git-credentials.*
+**/.npmrc
+**/.npmrc.*
+
+# Defensive copies of chezmoi source names. chezmoi matches target paths.
+**/*encrypted_*
+**/*dot_git-credentials*
+**/*dot_npmrc*
+
+# Never manage credential directories or change their permissions.
+# To manage an individual AI configuration file later, replace only the
+# relevant directory rule with narrower rules and use a private_ directory.
+.claude
+.claude/**
+.codex
+.codex/**
+.ssh
+.ssh/**
+.config/gh
+.config/gh/**
+.config/gcloud
+.config/gcloud/**
+
+# Local AI settings and pre-migration backups
+**/settings.local.json
+**/*settings.local.json*
+.dotfiles-pre-chezmoi-*
+.dotfiles-backup
